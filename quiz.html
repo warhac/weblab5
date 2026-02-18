@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Quiz App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg,#141e30,#243b55);
+            color: white;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .question {
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin-top: 10px;
+            background: gold;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #timer {
+            font-size: 20px;
+            color: yellow;
+        }
+
+        #warning {
+            color: red;
+            font-weight: bold;
+        }
+
+        #score {
+            margin-top: 15px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>JavaScript Quiz App</h2>
+
+    <p id="timer">Time Remaining: 10 seconds</p>
+    <p id="warning"></p>
+
+    <form id="quizForm">
+
+        <div class="question">
+            1. Which language runs in the browser?<br>
+            <input type="radio" name="q1" value="a"> Java<br>
+            <input type="radio" name="q1" value="b"> C++<br>
+            <input type="radio" name="q1" value="c"> JavaScript<br>
+        </div>
+
+        <div class="question">
+            2. What does DOM stand for?<br>
+            <input type="radio" name="q2" value="a"> Document Object Model<br>
+            <input type="radio" name="q2" value="b"> Data Object Method<br>
+            <input type="radio" name="q2" value="c"> Digital Output Mode<br>
+        </div>
+
+        <div class="question">
+            3. Which keyword declares a variable?<br>
+            <input type="radio" name="q3" value="a"> var<br>
+            <input type="radio" name="q3" value="b"> int<br>
+            <input type="radio" name="q3" value="c"> string<br>
+        </div>
+
+        <div class="question">
+            4. Which function is used for timing?<br>
+            <input type="radio" name="q4" value="a"> setTimeout()<br>
+            <input type="radio" name="q4" value="b"> setInterval()<br>
+            <input type="radio" name="q4" value="c"> Both<br>
+        </div>
+
+        <div class="question">
+            5. Which method selects element by ID?<br>
+            <input type="radio" name="q5" value="a"> getElementById()<br>
+            <input type="radio" name="q5" value="b"> querySelectorAll()<br>
+            <input type="radio" name="q5" value="c"> getElementsByClassName()<br>
+        </div>
+
+        <button type="button" onclick="submitQuiz()">Submit</button>
+
+    </form>
+
+    <div id="score"></div>
+
+</div>
+
+<script>
+
+let timeLeft = 10;
+let timerDisplay = document.getElementById("timer");
+let warningDisplay = document.getElementById("warning");
+
+let timer = setInterval(function() {
+
+    timeLeft--;
+    timerDisplay.innerHTML = "Time Remaining: " + timeLeft + " seconds";
+
+    if (timeLeft === 5) {
+        warningDisplay.innerHTML = "Only 5 seconds remaining!";
+    }
+
+    if (timeLeft <= 0) {
+        clearInterval(timer);
+        submitQuiz();
+    }
+
+}, 1000);
+
+function submitQuiz() {
+
+    clearInterval(timer);
+
+    let answers = {
+        q1: "c",
+        q2: "a",
+        q3: "a",
+        q4: "c",
+        q5: "a"
+    };
+
+    let score = 0;
+
+    for (let key in answers) {
+        let selected = document.querySelector('input[name="' + key + '"]:checked');
+        if (selected && selected.value === answers[key]) {
+            score++;
+        }
+    }
+
+    document.getElementById("score").innerHTML =
+        "Final Score: " + score + " / 5";
+
+    // Disable all inputs
+    let inputs = document.querySelectorAll("input");
+    inputs.forEach(input => input.disabled = true);
+
+    // Disable submit button
+    document.querySelector("button").disabled = true;
+}
+
+</script>
+
+</body>
+</html>

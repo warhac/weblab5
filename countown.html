@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Countdown Timer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg,#141e30,#243b55);
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        #countdown {
+            font-size: 20px;
+            color: yellow;
+            margin: 15px 0;
+        }
+
+        #status {
+            font-size: 22px;
+            color: red;
+            font-weight: bold;
+        }
+
+        input, button {
+            padding: 8px;
+            margin: 8px 0;
+            width: 90%;
+        }
+
+        button {
+            background: gold;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Event Registration</h2>
+
+    <div id="countdown"></div>
+    <div id="status"></div>
+
+    <form id="regForm">
+        <input type="text" placeholder="Enter Name" required><br>
+        <input type="email" placeholder="Enter Email" required><br>
+        <button type="submit">Register</button>
+    </form>
+
+</div>
+
+<script>
+
+    // 🔥 Set countdown 1 minute from now (for demo purpose)
+    let eventDate = new Date();
+    eventDate.setMinutes(eventDate.getMinutes() + 1);
+
+    let countdownDisplay = document.getElementById("countdown");
+    let statusDisplay = document.getElementById("status");
+    let form = document.getElementById("regForm");
+
+    let timer = setInterval(function() {
+
+        let now = new Date().getTime();
+        let distance = eventDate.getTime() - now;
+
+        if (distance <= 0) {
+            clearInterval(timer);
+            countdownDisplay.innerHTML = "";
+            statusDisplay.innerHTML = "Registration Closed";
+
+            // Disable form inputs
+            let inputs = form.querySelectorAll("input, button");
+            inputs.forEach(input => input.disabled = true);
+
+            return;
+        }
+
+        let days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        let hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        let seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        countdownDisplay.innerHTML =
+            days + " Days " +
+            hours + " Hours " +
+            minutes + " Minutes " +
+            seconds + " Seconds ";
+
+    }, 1000);
+
+</script>
+
+</body>
+</html>
